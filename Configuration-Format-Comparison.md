@@ -10,4 +10,4 @@ Whitespace indentation is used to denote the structure which could be prone to s
 **TOML** is also very human-readable with a syntax similar to INI. Comments are allowed and the structure is denoted with [section names] so indentation is not significant.\
 The syntax is used to indicate the type, so quotation marks are required around strings, for example. It is the least expressive out of the three formats, but still sufficient for our purposes. 
 
-In the end, we chose TOML as the format for codyze. After writing a short configuration example in the three formats, Toml was the easiest to write and edit in our experience. In regards to the expressiveness, our configurations are also not so complex that the more expressive features of YAML or JSON are needed.
+In the end, we chose YAML as the format for codyze. After writing a short configuration example in the three formats, Toml was the easiest to write and edit in our experience, YAML however has more support and libraries which was the deciding factor for our choice.
