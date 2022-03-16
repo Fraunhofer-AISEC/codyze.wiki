@@ -2,7 +2,7 @@ There are two ways of configuring codyze, through command line options or a conf
 
 If both are present, the command line options take precedence over the configuration file. Specifically, list and map type options are currently overwritten when specified in both the command line options and the configuration file.
 
-## Command Line Interface
+# Command Line Interface
 To start codyze, the only required option is the execution mode:
 * command line mode (`-c`), 
 * language server protocol mode  (`-l`) or 
@@ -11,14 +11,14 @@ To start codyze, the only required option is the execution mode:
 The help and version message can be displayed with `-h` and `-V` respectively.
 
 
-## Configuration File
+# Configuration File
 The configurations can also be defined with a YAML configuration file. Use the `--config=<filepath>` option to specify its location.
 
 The JSON schema located at `schema/codyze-config-schema.json` can be used for generating or validating the configuration file.
 Different IDE extensions for using the schema can be found in this <a href="https://developers.redhat.com/blog/2020/11/25/how-to-configure-yaml-schema-to-make-editing-files-easier#yaml_schema" target="_blank">Red Hat blog post</a>.
 
 
-## List of Configurations
+# List of Configurations
 This is a list of all available configurations in codyze and their descriptions. The names are the same for the CLI and the configuration file. The heading structure is identical to the one expected in the configuration file.
 
 | Key                 | Value         | Description                                                                   | Default Value       |
@@ -28,7 +28,7 @@ This is a list of all available configurations in codyze and their descriptions.
 | timeout             | long          | Terminates analysis after given minutes                                       | 120                 |
 | sarif               | boolean       | Enables the SARIF output.                                                     | false               |
 
-### codyze:
+## codyze:
 | Key                 | Value         | Description                                                                   | Default Value       |
 |:--------------------|:--------------|:------------------------------------------------------------------------------|:--------------------|
 | mark                | String[]      | Paths to Mark rule files                                                      | `./`                |
@@ -36,13 +36,13 @@ This is a list of all available configurations in codyze and their descriptions.
 | disabled-mark-rules | String[]      | The specified mark rules will be excluded from being parsed and processed. The rule has to be specified by its fully qualified name (package.rule). If there is no package name, specify rule as ".rule". Use '*' to disable an entire package.                                                                                                              | null                |
 | pedantic            | boolean       | Activates pedantic analysis mode. In this mode, Codyze analyzes all MARK rules and report all findings. This option overrides "disabled-mark-rules" and "no-good-finding" and ignores any Codyze source code comments. | false            |
 
-#### typestate-analysis:
+### typestate-analysis:
 | Key            | Value         | Description                                                                        | Default Value       |
 |:---------------|:--------------|:-----------------------------------------------------------------------------------|:--------------------|
 | typestate      | `DFA/WPDS`    | Specify typestate analysis mode.<br />`DFA`: Deterministic finite automaton (faster, intraprocedural)<br />`WPDS`: Weighted pushdown system (slower, interprocedural)                                                          | `DFA`               |
 
 
-### cpg:
+## cpg:
 | Key                  | Value         | Description                                                                 | Default Value        |
 |:---------------------|:--------------|:----------------------------------------------------------------------------|:---------------------|
 | additional-languages | String[]      | Specify programming languages of to be analyzed files (full names)          | null                 |
@@ -58,7 +58,7 @@ This is a list of all available configurations in codyze and their descriptions.
 | symbols              | Map<String, String> | Definition of additional symbols                                      | null                 |
 | parallel-frontends   | boolean | If true, the ASTs for the source files are parsed in parallel, but the passes afterwards will still run in a single thread. This speeds up initial parsing but makes sure that further graph enrichment algorithms remain correct   | false            |
 
-#### translation-settings:
+### translation-settings:
 | Key               | Value         | Description                                                                    | Default Value        |
 |:------------------|:--------------|:-------------------------------------------------------------------------------|:---------------------|
 | analyze-includes  | boolean       | Enables parsing of include files. If includePaths are given, the parser will resolve symbols/templates from these in include but not load their parse tree                                                                  | false                |
