@@ -1,4 +1,3 @@
-# Configuring Codyze
 There are two ways of configuring codyze, through command line options or a configuration file. 
 
 If both are present, the command line options take precedence over the configuration file. Specifically, list and map type options are currently overwritten when specified in both the command line options and the configuration file.
