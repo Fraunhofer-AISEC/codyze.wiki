@@ -15,7 +15,7 @@ The help and version message can be displayed with `-h` and `-V` respectively.
 The configurations can also be defined with a YAML configuration file. Use the `--config=<filepath>` option to specify its location.
 
 The JSON schema located at `schema/codyze-config-schema.json` can be used for generating or validating the configuration file.
-Different IDE extensions for using the schema can be found in this <a href="https://developers.redhat.com/blog/2020/11/25/how-to-configure-yaml-schema-to-make-editing-files-easier#yaml_schema" target="_blank">Red Hat blog post</a>.
+Different IDE extensions for using the schema (for example for [VSCode](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-yaml)) can be found in this [Red Hat blog post](https://developers.redhat.com/blog/2020/11/25/how-to-configure-yaml-schema-to-make-editing-files-easier#yaml_schema).
 
 
 # List of Configurations
