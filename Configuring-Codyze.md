@@ -33,7 +33,7 @@ This is a list of all available configurations in codyze and their descriptions.
 |:--------------------|:--------------|:------------------------------------------------------------------------------|:--------------------|
 | mark                | String[]      | Paths to Mark rule files                                                      | `./`                |
 | no-good-findings    | boolean       | Disables output of **positive** findings                                      | false               |
-| disabled-mark-rules | String[]      | The specified mark rules will be excluded from being parsed and processed. The rule has to be specified by its fully qualified name (package.rule). If there is no package name, specify rule as ".rule". Use '*' to disable an entire package.                                                                                                              | null                |
+| disabled-mark-rules | String[]      | The specified mark rules will be excluded from being parsed and processed. The rule has to be specified by its fully qualified name (package.rule). If there is no package name, specify rule as ".rule". Use '*' to disable an entire package.                                                                                                              | `[]`                |
 | pedantic            | boolean       | Activates pedantic analysis mode. In this mode, Codyze analyzes all MARK rules and report all findings. This option overrides "disabled-mark-rules" and "no-good-finding" and ignores any Codyze source code comments. | false            |
 
 ### typestate-analysis:
@@ -45,24 +45,24 @@ This is a list of all available configurations in codyze and their descriptions.
 ## cpg:
 | Key                  | Value         | Description                                                                 | Default Value        |
 |:---------------------|:--------------|:----------------------------------------------------------------------------|:---------------------|
-| additional-languages | String[]      | Specify programming languages of to be analyzed files (full names)          | null                 |
+| additional-languages | String[]      | Specify programming languages of to be analyzed files (full names)          | `[]`                 |
 | unity                | boolean       | Only relevant for C++. A unity build refers to a build that consolidates all translation units into a single one, which has the advantage that header files are only processed once, adding far less duplicate nodes to the graph    | false    | 
 | type-system-in-frontend | boolean | If false, the type listener system is only activated once the frontends are done building the initial AST structure. This avoids errors where the type of a node may depend on the order in which the source files have been parsed    | true     |
 | default-passes       | boolean       | Adds all default passes in cpg (1. FilenameMapper, 2. TypeHierarchyResolver, 3. ImportResolver, 4. VariableUsageResolver, 5. CallResolver, 6. EvaluationOrderGraphPass, 7. TypeResolver)                                | true                 |
-| passes               | String[]      | Register these passes to be executed in the specified order                 | null                 |
+| passes               | String[]      | Register these passes to be executed in the specified order                 | `[]`                 |
 | debug-parser         | boolean       | Enables debug output generation for the cpg parser                          | false                |
 | disable-cleanup      | boolean       | Switch off cleaning up TypeManager memory after analysis, set to true only for testing   | false   |
 | code-in-nodes        | boolean       | Should the code of a node be shown as parameter in the node                 | false                |
 | annotations          | boolean       | Enables processing annotations or annotation-like elements                  | false                |
 | fail-on-error        | boolean       | Should parser/translation fail on parse/resolving errors (true) or try to continue in a best-effort manner (false)                                                                                                       | false                |
-| symbols              | Map<String, String> | Definition of additional symbols                                      | null                 |
+| symbols              | Map<String, String> | Definition of additional symbols                                      | `{}`                 |
 | parallel-frontends   | boolean | If true, the ASTs for the source files are parsed in parallel, but the passes afterwards will still run in a single thread. This speeds up initial parsing but makes sure that further graph enrichment algorithms remain correct   | false            |
 
 ### translation-settings:
-| Key               | Value         | Description                                                                    | Default Value        |
-|:------------------|:--------------|:-------------------------------------------------------------------------------|:---------------------|
-| analyze-includes  | boolean       | Enables parsing of include files. If includePaths are given, the parser will resolve symbols/templates from these in include but not load their parse tree                                                                  | false                |
-| includes          | String[]      | Paths containing include files, must be seperated by : (Mac/Linux) or ; (Windows)   | null            |
-| enabled-includes  | List<String\> | If includes is not empty, only the specified files will be parsed and processed in the cpg, unless it is a part of the disabled list, in which it will be ignored                                                          | null                 |
-| disabled-includes | List<String\> | If includes is not empty, the specified includes files will be excluded from being parsed and processed in the cpg. The disabled list entries always take priority over the enabled list entries                             | null                 |
+| Key               | Value       | Description                                                                      | Default Value        |
+|:------------------|:------------|:---------------------------------------------------------------------------------|:---------------------|
+| analyze-includes  | boolean     | Enables parsing of include files. If includePaths are given, the parser will resolve symbols/templates from these in include but not load their parse tree                                                                  | false                |
+| includes          | String[]    | Paths containing include files                                                   | `[]`                 |
+| enabled-includes  | String[]    | If includes is not empty, only the specified files will be parsed and processed in the cpg, unless it is a part of the disabled list, in which it will be ignored                                                             | `[]`                 |
+| disabled-includes | String[]    | If includes is not empty, the specified includes files will be excluded from being parsed and processed in the cpg. The disabled list entries always take priority over the enabled list entries                             | `[]`                 |
  
