@@ -1,9 +1,9 @@
-There are two ways of configuring codyze, through command line options or a configuration file. 
+There are two ways of configuring Codyze, through command line options or a configuration file. 
 
 If both are present, the command line options take precedence over the configuration file. Specifically, list and map type options are currently overwritten when specified in both the command line options and the configuration file.
 
 # Command Line Interface
-To start codyze, the only required option is the execution mode:
+To start Codyze, the only required option is the execution mode:
 * command line mode (`-c`), 
 * language server protocol mode  (`-l`) or 
 * interactive console mode (`-t`). 
@@ -19,7 +19,7 @@ Different IDE extensions for using the schema (for example for [VSCode](https://
 
 
 # List of Configurations
-This is a list of all available configurations in codyze and their descriptions. The names are the same for the CLI and the configuration file. The heading structure is identical to the one expected in the configuration file.
+This is a list of all available configurations in Codyze and their descriptions. The names are the same for the CLI and the configuration file. The heading structure is identical to the one expected in the configuration file.
 
 | Key                 | Value         | Description                                                                   | Default Value       |
 |:--------------------|:--------------|:------------------------------------------------------------------------------|:--------------------|
