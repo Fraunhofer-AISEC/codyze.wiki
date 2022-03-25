@@ -12,7 +12,7 @@ The help and version message can be displayed with `-h` and `-V` respectively.
 
 
 # Configuration File
-The configurations can also be defined with a YAML configuration file. Use the `--config=<filepath>` option to specify its location.
+The configurations can also be defined with a YAML configuration file. By default, Codyze tries to load the configuration file from `./codyze.yaml` . An alternative location can be specified using the `--config=<filepath>` option.
 
 The JSON schema located at `schema/codyze-config-schema.json` can be used for generating or validating the configuration file.
 Different IDE extensions for using the schema (for example for [VSCode](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-yaml)) can be found in this [Red Hat blog post](https://developers.redhat.com/blog/2020/11/25/how-to-configure-yaml-schema-to-make-editing-files-easier#yaml_schema).
@@ -23,10 +23,10 @@ This is a list of all available configurations in codyze and their descriptions.
 
 | Key                 | Value         | Description                                                                   | Default Value       |
 |:--------------------|:--------------|:------------------------------------------------------------------------------|:--------------------|
-| source              | String        | Path to the to be analyzed directory or file                                  | null                |
+| source              | String        | Path to the to be analyzed directory or file                                  | `./`                |
 | output              | String        | Path to output file in which results are written. Use "-" to print  to stdout | findings.sarif      | 
 | timeout             | long          | Terminates analysis after given minutes                                       | 120                 |
-| sarif               | boolean       | Enables the SARIF output.                                                     | false               |
+| sarif               | boolean       | Controls whether the output is written in the SARIF format.                   | true                |
 
 ## codyze:
 | Key                 | Value         | Description                                                                   | Default Value       |
