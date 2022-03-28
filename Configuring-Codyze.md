@@ -14,6 +14,8 @@ The help and version message can be displayed with `-h` and `-V` respectively.
 # Configuration File
 The configurations can also be defined with a YAML configuration file. By default, Codyze tries to load the configuration file from `./codyze.yaml` in the working directory. An alternative location can be specified using the `--config=<filepath>` option.
 
+Relative paths in the configuration file are resolved relative to the configuration file location.
+
 The JSON schema located at [`schema/codyze-config-schema.json`](https://github.com/Fraunhofer-AISEC/codyze/blob/main/schema/codyze-config-schema.json) can be used for generating or validating the configuration file.
 Different IDE extensions for using the schema (e.g. for [VSCode](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-yaml)) can be found in this [Red Hat blog post](https://developers.redhat.com/blog/2020/11/25/how-to-configure-yaml-schema-to-make-editing-files-easier#yaml_schema).
 
@@ -24,7 +26,7 @@ This is a list of all available configurations in Codyze and their descriptions.
 | Key                 | Value         | Description                                                                   | Default Value       |
 |:--------------------|:--------------|:------------------------------------------------------------------------------|:--------------------|
 | source              | String        | Path to the to be analyzed directory or file                                  | `./`                |
-| output              | String        | Path to output file in which results are written. Use "-" to print  to stdout | findings.sarif      | 
+| output              | String        | Path to output file in which results are written. Use "-" to print to `stdout` | findings.sarif     | 
 | timeout             | long          | Terminates analysis after given minutes                                       | 120                 |
 | sarif               | boolean       | Controls whether the output is written in the SARIF format.                   | true                |
 
