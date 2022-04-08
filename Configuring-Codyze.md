@@ -12,7 +12,7 @@ The help and version message can be displayed with `-h` and `-V` respectively.
 
 
 # Configuration File
-The configurations can also be defined with a YAML configuration file. By default, Codyze tries to load the configuration file from `./codyze.yaml` in the working directory. An alternative location can be specified using the `--config=<filepath>` option.
+The configurations can also be defined with a YAML configuration file. Use the option `--config=<filepath>` to specify the path to the config file. If only `--config` is specified with no option parameter, Codyze will try to load the configuration file from `./codyze.yaml` in the working directory. If the option is not specified, no configuration file will be parsed.
 
 Relative paths in the configuration file are resolved relative to the configuration file location.
 
