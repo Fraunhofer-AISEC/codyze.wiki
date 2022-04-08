@@ -1,6 +1,7 @@
 There are two ways of configuring Codyze, through command line options or a configuration file. 
 
-If both are present, the command line options take precedence over the configuration file. This also applies for list and map type options which are currently overwritten when specified in both the command line options and the configuration file.
+If both are present, the command line options take precedence over the configuration file. For list and map type options, the data from the configuration file can be overwritten if the normal option (e.g. `--list`) is used. If the option with a plus is used (e.g. `--list+`), the data from the command line is appended to the one from the configuration file.
+
 
 # Command Line Interface
 There are three execution modes in which Codyze can run:
@@ -21,11 +22,15 @@ Different IDE extensions for using the schema (e.g. for [VSCode](https://marketp
 
 
 # List of Configurations
-This is a list of all available configurations in Codyze and their descriptions. The names are the same for the CLI options and the configuration file and the heading structure is identical to the one expected in the configuration file. `./` denotes the working directory in which codyze was started.
+This is a list of all available configurations in Codyze and their descriptions. They are sorted into different headings so that the heading structure is identical to the one expected in the configuration file. 
+
+The key names are the same for the configuration file and the CLI options, except that for the CLI options all list- and map-type configurations have another name with a plus appended (e.g. `--option-name+`) to append the command line data to the configuration file data.
+
+`./` denotes the working directory in which codyze was started.
 
 | Key                 | Value         | Description                                                                   | Default Value       |
 |:--------------------|:--------------|:------------------------------------------------------------------------------|:--------------------|
-| source              | String        | Path to the to be analyzed directory or file                                  | `./`                |
+| source              | String[]      | Path to the to be analyzed directories or files                               | [`./`]              |
 | output              | String        | Path to output file in which results are written. Use "-" to print to `stdout` | findings.sarif     | 
 | timeout             | long          | Terminates analysis after given minutes                                       | 120                 |
 | sarif               | boolean       | Controls whether the output is written in the SARIF format.                   | true                |
