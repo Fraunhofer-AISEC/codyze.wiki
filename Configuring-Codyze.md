@@ -5,9 +5,12 @@ If both are present, the command line options take precedence over the configura
 
 # Command Line Interface
 There are three execution modes in which Codyze can run:
-* command line mode (`-c`, default), 
-* language server protocol mode  (`-l`) or 
-* interactive console mode (`-t`). 
+* Command line mode (`-c`, default):
+<br />Non-interactive command line client, accepts arguments from command line and runs analysis 
+* Language server protocol mode  (`-l`):
+<br />This mode is for IDE support and binds to stdout as a server for Language Server Protocol (LSP)
+* Interactive console mode (`-t`):
+<br />The text based user interface (TUI) is an interactive console that allows exploring the analyzed source code by manual queries
 
 The help and version message can be displayed with `-h` and `-V` respectively.
 
@@ -56,7 +59,7 @@ The key names are the same for the configuration file and the CLI options. The C
 | additional-languages | String[]      | Specify programming languages of to be analyzed files (full names).         | `[]`                 |
 | unity                | boolean       | Only relevant for C++. A unity build refers to a build that consolidates all translation units into a single one, which has the advantage that header files are only processed once, adding far less duplicate nodes to the graph.   | false    | 
 | type-system-in-frontend | boolean | If false, the type listener system is only activated once the frontends are done building the initial AST structure. This avoids errors where the type of a node may depend on the order in which the source files have been parsed.   | true     |
-| default-passes       | boolean       | Adds all default passes in cpg (1. FilenameMapper, 2. TypeHierarchyResolver, 3. ImportResolver, 4. VariableUsageResolver, 5. CallResolver, 6. EvaluationOrderGraphPass, 7. TypeResolver)                                | true                 |
+| default-passes       | boolean       | Adds all default passes in cpg (1. FilenameMapper, 2. TypeHierarchyResolver, 3. ImportResolver, 4. VariableUsageResolver, 5. CallResolver, 6. EvaluationOrderGraphPass, 7. TypeResolver).                               | true                 |
 | passes               | String[]      | Register these passes to be executed in the specified order.                | `[]`                 |
 | debug-parser         | boolean       | Enables debug output generation for the cpg parser.                         | false                |
 | disable-cleanup      | boolean       | Switch off cleaning up TypeManager memory after analysis, set to true only for testing.  | false   |
